@@ -1,0 +1,11 @@
+{
+        "science": [
+                "xaos"
+        ],
+        "minimal-dev": [
+                "git",
+                "nvim",
+                "fzf"
+        ]
+
+}

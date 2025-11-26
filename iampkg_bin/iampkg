@@ -1,0 +1,3 @@
+#!/bin/bash
+cd "/home/resonance/Iam/service/iampkg" || exit 1
+npm run dev --silent "$@"

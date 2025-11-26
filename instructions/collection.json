@@ -1,0 +1,200 @@
+{
+        "xaos": {
+                "depends": [
+                        "cmake",
+                        "git"
+                ],
+                "download": [
+                        "git clone --depth=1 https://github.com/xaos-project/xaos/"
+                ],
+                "build": [
+                        "cd xaos",
+                        "mkdir build && cd build",
+                        "cmake -DDEEPZOOM=ON -DOPENGL=ON ..",
+                        "make clean",
+                        "make -j$(nproc)",
+                        "mv XaoS xaos"
+                ],
+                "executables": [
+                        "xaos/build/xaos"
+                ],
+                "clear": [
+                        "cd xaos",
+                        "rm -rf ./.git",
+                        "rm -rf ./src",
+                        "rm -rf ./xdg",
+                        "cd build",
+                        "make clean",
+                        "rm -rf CMakeFiles"
+                ],
+                "uninstall": [
+                        "rm -rf ./xaos"
+                ],
+                "useWrapper": true
+        },
+        "git": {
+                "depends": [],
+                "download": [
+                        "git clone --depth=1 https://github.com/git/git/"
+                ],
+                "build": [
+                        "cd git",
+                        "make configure",
+                        "./configure --without-tcltk",
+                        "make -j$(nproc)"
+                ],
+                "executables": [
+                        "./git/git"
+                ],
+                "clear": [
+                        "find ./git -type f ! -executable -delete",
+                        "find ./git -type d -empty -delete",
+                        "find ./git -type f ! -path './git/git' -delete"
+                ],
+                "uninstall": [
+                        "rm -rf ./git"
+                ],
+                "useWrapper": true
+        },
+        "veracrypt": {
+                "depends": [
+                        "git"
+                ],
+                "download": [
+                        "git clone --depth=1 https://github.com/veracrypt/VeraCrypt",
+                        "mv VeraCrypt veracrypt"
+                ],
+                "build": [
+                        "cd veracrypt/src",
+                        "make clean",
+                        "make NOGUI=1 -j\"$(nproc)\""
+                ],
+                "executables": [
+                        "./veracrypt/src/Main/veracrypt"
+                ],
+                "clear": [
+                        "find veracrypt/ -type f ! -name \"veracrypt\" -delete"
+                ],
+                "uninstall": [
+                        "rm -rf ./veracrypt"
+                ],
+                "useWrapper": false
+        },
+        "exiftool": {
+                "depends": [
+                        "cmake",
+                        "git",
+                        "perl"
+                ],
+                "download": [
+                        "git clone --depth=1 https://github.com/exiftool/exiftool"
+                ],
+                "build": [
+                        "cd exiftool",
+                        "perl Makefile.PL",
+                        "make"
+                ],
+                "executables": [
+                        "./exiftool/exiftool"
+                ],
+                "clear": [
+                        "find exiftool/ -mindepth 1 ! -name 'exiftool' -exec rm -rf {} +"
+                ],
+                "uninstall": [
+                        "rm -rf ./exiftool"
+                ],
+                "useWrapper": false
+        },
+        "fzf": {
+                "depends": [
+                        "cmake",
+                        "git"
+                ],
+                "download": [
+                        "git clone --depth=1 https://github.com/junegunn/fzf"
+                ],
+                "build": [
+                        "cd fzf",
+                        "make install"
+                ],
+                "executables": [
+                        "./fzf/bin/fzf"
+                ],
+                "clear": [
+                        "find fzf/ -mindepth 1 ! -path 'fzf/bin' ! -path 'fzf/bin/fzf' -exec rm -rf {} +"
+                ],
+                "uninstall": [
+                        "rm -rf ./fzf"
+                ],
+                "useWrapper": false
+        },
+        "yt-dlp": {
+                "depends": [
+                        "cmake",
+                        "git"
+                ],
+                "download": [
+                        "git clone --depth=1 https://github.com/yt-dlp/yt-dlp"
+                ],
+                "build": [
+                        "cd yt-dlp",
+                        "make"
+                ],
+                "executables": [
+                        "./yt-dlp/yt-dlp"
+                ],
+                "clear": [
+                        "find yt-dlp/ -mindepth 1 ! -name 'yt-dlp' -exec rm -rf {} +"
+                ],
+                "uninstall": [
+                        "rm -rf ./yt-dlp"
+                ],
+                "useWrapper": false
+        },
+        "gocryptfs": {
+                "depends": [
+                        "cmake",
+                        "git"
+                ],
+                "download": [
+                        "git clone --depth=1 https://github.com/rfjakob/gocryptfs"
+                ],
+                "build": [
+                        "cd gocryptfs",
+                        "make"
+                ],
+                "executables": [
+                        "./gocryptfs/gocryptfs"
+                ],
+                "clear": [
+                        "find gocryptfs/ -mindepth 1 ! -name 'gocryptfs' -exec rm -rf {} +"
+                ],
+                "uninstall": [
+                        "rm -rf ./gocryptfs"
+                ],
+                "useWrapper": false
+        },
+        "nvim": {
+                "depends": [
+                        "cmake",
+                        "git"
+                ],
+                "download": [
+                        "git clone https://github.com/neovim/neovim.git",
+			"cd neovim",
+			"git checkout 516363e6ba"
+                ],
+                "build": [
+                        "cd neovim",
+                        "make CMAKE_BUILD_TYPE=Release -j\"$(nproc)\""
+                ],
+                "executables": [
+                        "./neovim/build/bin/nvim"
+                ],
+                "clear": [],
+                "uninstall": [
+                        "rm -rf ./neovim"
+                ],
+                "useWrapper": false
+        }
+}

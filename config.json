@@ -1,0 +1,10 @@
+{
+        "instructionsPath": "./instructions",
+        "programsPath": "./programs",
+        "binPath": "./bin",
+        "stopOnError": false ,
+        "verbose": true,
+        "printLogs": true,
+        "autoclear": true,
+        "skipdepends":false
+}
